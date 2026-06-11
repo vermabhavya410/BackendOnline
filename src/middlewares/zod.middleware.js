@@ -6,7 +6,7 @@ export const validateRequestBody=(schema)=>{
   return async(req,res,next)=>{
     try{
       const parsedBody=await parseAsync(schema,req.body)
-    req.body=parsedBody
+      req.body=parsedBody
     next()
     }catch(error){
       return res.json(new ApiError(StatusCodes.BAD_REQUEST,error.issues[0].message,error.issues[0].message))
