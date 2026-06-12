@@ -1,7 +1,8 @@
 import winston from "winston";
+import { MongoDB } from "winston-mongodb"
 import DailyRotateFile from "winston-daily-rotate-file";
 import { getCoRelationID } from "../utilities/asyncLocalStorage.js";
-
+import {serverConfig} from "./index.js";
 
 export const logger = winston.createLogger({
   format: winston.format.combine(
@@ -28,5 +29,11 @@ export const logger = winston.createLogger({
       zippedArchive: true,
       maxsize: "20m",
     }),
+    new MongoDB({
+      db:  `${serverConfig.mongodbUri}/${serverConfig.dbName}`,
+      collection: "logs",
+      level: "info",
+      tryReconnect: true,
+    })
   ]
 })
